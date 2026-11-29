@@ -50,23 +50,25 @@ classifiers = [
 ]
 dependencies = [
   "Z0Z_tools>=4.1.2",
-  "auraloss",
+  "auraloss>=0.4",
   "gammatone>=1.0.0; python_version >= '3.15'",
   "hunterHearsPy>=1.4.1",
   "hunterMakesPy>=0.10.0",
-  "librosa",
-  "numpy",
+  "librosa>=0.11",
+  "numpy>=2.0",
   "pesq>=0.0.4; python_version >= '3.15'",
   "pystoi>=0.4.0; python_version >= '3.15'",
   "requests>=2.22.0; python_version >= '3.15'",
-  "scipy",
-  "torch",
-  "torch_l1_snr",
+  "scipy>=1.13",
+  "soundfile>=0.14.0",
+  "torch>=2.6",
+  "torch_l1_snr>=0.1",
   "torch_log_wmse>=1.0.0",
-  "torchaudio>=2.0.1",
+  "torchaudio>=2.6",
   "torchmetrics>=1.6.0; python_version >= '3.15'",
   "torchmetrics[audio]>=1.6.0; python_version < '3.15'",
-  "tqdm",
+  "tqdm>=4.66",
+  "typing_extensions>=4.10.0",
 ]
 
 [project.urls]
@@ -325,3 +327,6 @@ truthiness-test-of-none-union = "warn"  # Might annoy you: flags `if value:` on 
 [tool.updateCitation]
 filenameCitationDOTcff = "CITATION.cff"
 pathFilenameCitationSSOT = "citations/CITATION.cff"
+
+[tool.wheelTest]
+filesExcluded = ["analyzeAudio/analyzeFilename/notesPythonator/*"]
