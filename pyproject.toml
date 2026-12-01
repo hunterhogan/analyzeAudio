@@ -297,6 +297,10 @@ skip-magic-trailing-comma = true
 package-data = { "*" = ["py.typed"] }
 packages = { find = { include = ["analyzeAudio", "analyzeAudio.*"], namespaces = false } }
 
+# To fill `typings/` with these stubs, run this in this folder: uv run https://raw.githubusercontent.com/hunterhogan/stubFileNotFound/main/stubFileNotFound/installStubs.py
+[tool.stubFileNotFound]
+stubs = ["auraloss", "soundfile"]
+
 # === DO_NOT_EDIT: path-sync hunterhogan ===
 [tool.tombi.format.rules]
 line-ending = "lf"
