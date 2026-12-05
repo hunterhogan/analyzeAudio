@@ -1,7 +1,7 @@
 # path-sync copy -n hunterhogan
 [project]
 name = "analyzeAudio"
-version = "0.8.1"
+version = "0.8.2"
 description = "Measure one or more aspects of one or more audio files."
 readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.12"
