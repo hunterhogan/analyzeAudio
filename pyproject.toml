@@ -274,10 +274,10 @@ inline-quotes = "single"
 
 # === DO_NOT_EDIT: path-sync hunterhogan ===
 [tool.ruff.lint.per-file-ignores]
-"**/*_test.py" = ["ARG", "assert", "BLE", "D", "DTZ", "FBT", "PT", "suspicious-non-cryptographic-random-usage", "TRY"]
-"**/conftest*.py" = ["ARG", "assert", "BLE", "D", "DTZ", "FBT", "PT", "suspicious-non-cryptographic-random-usage", "TRY"]
-"**/test_*.py" = ["ARG", "assert", "BLE", "D", "DTZ", "FBT", "PT", "suspicious-non-cryptographic-random-usage", "TRY"]
-"**/tests/**" = ["ARG", "assert", "BLE", "D", "DTZ", "FBT", "PT", "suspicious-non-cryptographic-random-usage", "TRY"]
+"**/*_test.py" = ["ARG", "assert", "BLE", "D", "DTZ", "FBT", "import-private-name", "PT", "suspicious-non-cryptographic-random-usage", "TRY"]
+"**/conftest*.py" = ["ARG", "assert", "BLE", "D", "DTZ", "FBT", "import-private-name", "PT", "suspicious-non-cryptographic-random-usage", "TRY"]
+"**/test_*.py" = ["ARG", "assert", "BLE", "D", "DTZ", "FBT", "import-private-name", "PT", "suspicious-non-cryptographic-random-usage", "TRY"]
+"**/tests/**" = ["ARG", "assert", "BLE", "D", "DTZ", "FBT", "import-private-name", "PT", "suspicious-non-cryptographic-random-usage", "TRY"]
 # === OK_EDIT: path-sync hunterhogan ===
 
 # === DO_NOT_EDIT: path-sync hunterhogan ===
