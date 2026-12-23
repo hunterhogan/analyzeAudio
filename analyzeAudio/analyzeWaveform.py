@@ -301,7 +301,7 @@ def analyzeZeroCrossingRate(waveform: Audio, **keywordArguments: Any) -> ArrayAs
 		based on RMS and zero-crossings. IEEE Transactions on Multimedia, 7(1), 155–166.
 		https://www.csd.uoc.gr/~tziritas/papers/07tmm01-panagiotakis-proof.pdf
 	[2] Zero-crossing rate. Introduction to Speech Processing.
-		https://speechprocessingbook.aalto.fi/Representations/Zero-crossing_rate.html
+		https://speechprocessingbook.aalto.fi/representations/zero-crossing-rate
 	[3] `librosa.feature.zero_crossing_rate`
 		https://librosa.org/doc/latest/generated/librosa.feature.zero_crossing_rate.html
 	"""

@@ -470,7 +470,7 @@ that transformations are consistent and their APIs are uniform.
 ### Zero-Crossing Rate
 
 - Common name: zero-crossing rate
-- Online chapter: [Introduction to Speech Processing](https://speechprocessingbook.aalto.fi/Representations/Zero-crossing_rate.html). Download [BibTeX citation.](https://github.com/hunterhogan/analyzeAudio/blob/main/citations/backstrom2026zerocrossingrate.bib)
+- Online chapter: [Introduction to Speech Processing](https://speechprocessingbook.aalto.fi/representations/zero-crossing-rate). Download [BibTeX citation.](https://github.com/hunterhogan/analyzeAudio/blob/main/citations/backstrom2026zerocrossingrate.bib)
 - Implementation: [librosa/librosa](https://github.com/librosa/librosa).feature.zero_crossing_rate
 
 ### Performance Measurement in Blind Audio Source Separation
@@ -495,7 +495,7 @@ that transformations are consistent and their APIs are uniform.
 - Free author PDF: [AudioLabs Erlangen](https://www.audiolabs-erlangen.de/content/resources/MIR/tempogramtoolbox/2010_GroscheMuellerKurth_TempogramCyclic_ICASSP.pdf)
 - Implementations:
   - [librosa/librosa](https://github.com/librosa/librosa).feature.tempogram
-  - [Vamp Tempogram Plugin](https://code.soundsoftware.ac.uk/projects/tempogram)
+  - [Vamp Tempogram Plugin](https://github.com/c4dm/vamp-tempogram)
 
 ### A Non-Intrusive Quality and Intelligibility Measure of Reverberant and Dereverberated Speech
 
@@ -537,13 +537,13 @@ that transformations are consistent and their APIs are uniform.
 ### Loudness Metering: EBU Mode Metering to Supplement Loudness Normalisation
 
 - Common name: momentary LUFS
-- Standard: [EBU Tech 3341](https://tech.ebu.ch/publications/tech3341). Download [BibTeX citation.](https://github.com/hunterhogan/analyzeAudio/blob/main/citations/ebu2023tech3341.bib)
+- Standard: [EBU Tech 3341](https://tech.ebu.ch/docs/tech/tech3341.pdf). Download [BibTeX citation.](https://github.com/hunterhogan/analyzeAudio/blob/main/citations/ebu2023tech3341.bib)
 - Implementation: [FFmpeg `ebur128` filter](https://ffmpeg.org/ffmpeg-filters.html#ebur128); [C source with implementation details for AI agents](https://ffmpeg.org/doxygen/8.0/f__ebur128_8c_source.html); [C source with loudness calculations for AI agents.](https://ffmpeg.org/doxygen/8.0/ebur128_8c_source.html)
 
 ### Loudness Range: A Measure to Supplement EBU R 128 Loudness Normalisation
 
 - Common name: LUFS
-- Standard: [EBU Tech 3342](https://tech.ebu.ch/publications/tech3342). Download [BibTeX citation.](https://github.com/hunterhogan/analyzeAudio/blob/main/citations/ebu2023tech3342.bib)
+- Standard: [EBU Tech 3342](https://tech.ebu.ch/docs/tech/tech3342.pdf). Download [BibTeX citation.](https://github.com/hunterhogan/analyzeAudio/blob/main/citations/ebu2023tech3342.bib)
 - Implementation: [FFmpeg `ebur128` filter](https://ffmpeg.org/ffmpeg-filters.html#ebur128); [C source with implementation details for AI agents](https://ffmpeg.org/doxygen/8.0/f__ebur128_8c_source.html); [C source with loudness calculations for AI agents.](https://ffmpeg.org/doxygen/8.0/ebur128_8c_source.html)
 
 ### Algorithms to Measure Audio Programme Loudness and True-Peak Audio Level
