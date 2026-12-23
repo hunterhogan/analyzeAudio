@@ -25,7 +25,7 @@ if TYPE_CHECKING:
 	from torch import Tensor
 
 def pytest_configure(config: pytest.Config) -> None:
-	"""Install FFmpeg when a GitHub Actions Linux runner lacks FFmpeg 7 or later."""
+	"""Install FFmpeg when a GitHub Actions runner lacks FFmpeg 7 or later."""
 	FFmpegGitHub()
 
 @pytest.hookimpl(tryfirst=True)
