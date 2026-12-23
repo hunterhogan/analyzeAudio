@@ -12,10 +12,8 @@ from tests.dataSamples.audioFiles import (
 from tests.dataSamples.SpeakSoftly_BrokenMan60sec import expected as expectedSpeakSoftly
 from typing import TYPE_CHECKING
 import numpy
-import platform
 import pytest
 import soundfile
-import sys
 import torch
 
 if TYPE_CHECKING:
@@ -29,23 +27,6 @@ if TYPE_CHECKING:
 def pytest_configure(config: pytest.Config) -> None:
 	"""Install FFmpeg when a GitHub Actions runner lacks FFmpeg 7 or later."""
 	FFmpegGitHub()
-
-def pytest_itemcollected(item: pytest.Item) -> None:
-	"""Expect a failure of each spectral statistic that FFmpeg computes differently on arm64 macOS.
-
-	(AI generated docstring)
-	"""
-	if sys.platform == 'darwin' and platform.machine() == 'arm64' and item.name in {
-		'test_aspectFilename[ch2_44100_04s_LUFS10_RelGate-analyzeSpectral_kurtosis_mean]',
-		'test_aspectFilename[ch2_44100_04s_LUFS10_RelGate-analyzeSpectral_skewness_mean]',
-		'test_aspectFilename[ch2_48000_04s_LUFS10_RelGate-analyzeSpectral_centroid_mean]',
-		'test_aspectFilename[ch2_48000_04s_LUFS10_RelGate-analyzeSpectral_kurtosis_mean]',
-		'test_aspectFilename[ch2_48000_04s_LUFS10_RelGate-analyzeSpectral_skewness_mean]',
-		'test_aspectFilename[ch2_48000_04s_LUFS10_RelGate-analyzeSpectral_spread_mean]',
-	}:
-		item.add_marker(pytest.mark.xfail(
-			raises=AssertionError, strict=True
-			, reason='The values of the FFmpeg filter `aspectralstats` depend on the CPU instructions: analyzeAudio issue 13.'))
 
 @pytest.hookimpl(tryfirst=True)
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
