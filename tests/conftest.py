@@ -25,8 +25,42 @@ if TYPE_CHECKING:
 	from torch import Tensor
 
 def pytest_configure(config: pytest.Config) -> None:
-	"""Install FFmpeg when a GitHub Actions Linux runner lacks FFmpeg 7 or later."""
-	FFmpegGitHub()
+	"""Install FFmpeg when a GitHub Actions runner lacks FFmpeg 7 or later."""
+	import os, shutil, subprocess, sys, tempfile, time, urllib.request
+	config.trial = []
+	def timed(label, f):
+		t = time.perf_counter()
+		try:
+			f()
+			config.trial.append(f'TRIAL {label}: {time.perf_counter() - t:.1f} s')
+		except BaseException as e:
+			config.trial.append(f'TRIAL {label}: FAILED after {time.perf_counter() - t:.1f} s: {e!r} {getattr(e, "stderr", "")!s:.600}')
+	def run(*a, **k):
+		subprocess.run(a, check=True, capture_output=True, text=True, env={**os.environ, **k}, timeout=600)
+	if os.getenv('GITHUB_ACTIONS') == 'true' and not hasattr(config, 'workerinput'):
+		early = sys.version_info < (3, 14)
+		if sys.platform == 'win32':
+			base = 'https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-gpl'
+			def fetch(url):
+				p = tempfile.mkdtemp()
+				z = os.path.join(p, 'a.zip')
+				with urllib.request.urlopen(url) as r, open(z, 'wb') as w:
+					shutil.copyfileobj(r, w)
+				shutil.unpack_archive(z, p)
+			boxes = [('BtbN shared', base + '-shared-8.1.zip'), ('BtbN static', base + '-8.1.zip'), ('gyan essentials', 'https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip')]
+			for label, url in boxes if early else boxes[::-1]:
+				timed(label, lambda: fetch(url))
+			timed('winget Gyan.FFmpeg', lambda: run('winget', 'install', '--id', 'Gyan.FFmpeg', '--exact', '--accept-source-agreements', '--accept-package-agreements', '--disable-interactivity'))
+		if sys.platform == 'darwin':
+			settings = [('brew default', {}), ('brew HOMEBREW_NO_AUTO_UPDATE', {'HOMEBREW_NO_AUTO_UPDATE': '1'})]
+			for label, k in settings if early else settings[::-1]:
+				timed(label, lambda: run('brew', 'install', 'ffmpeg', **k))
+				timed('  uninstall', lambda: (run('brew', 'uninstall', 'ffmpeg'), run('brew', 'autoremove'), run('brew', 'cleanup', '-s', '--prune=all')))
+	timed('FFmpegGitHub', FFmpegGitHub)
+	config.trial.append(f'TRIAL which ffprobe: {shutil.which("ffprobe")} ' + subprocess.run(['ffprobe', '-version'], capture_output=True, text=True).stdout[:60])
+
+def pytest_report_header(config: pytest.Config) -> list[str]:
+	return config.trial
 
 @pytest.hookimpl(tryfirst=True)
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:

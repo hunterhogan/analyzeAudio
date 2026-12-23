@@ -13,11 +13,34 @@ import sys
 import tempfile
 import urllib.request
 
-if sys.platform == 'linux':
+if sys.platform != 'win32':
 	import fcntl
 
+def getFFprobeVersionMajor() -> int:
+	versionMajor: int = 0
+	with contextlib.suppress(FileNotFoundError):
+		processFFprobeVersion: subprocess.CompletedProcess[str] = subprocess.run(
+			['ffprobe', '-hide_banner', '-show_entries', 'program_version=version', '-of', 'csv=p=0']  # noqa: S607
+			, check=False
+			, stdout=subprocess.PIPE
+			, stderr=subprocess.DEVNULL
+			, text=True
+		)
+		versionMajor = int(getitem(processFFprobeVersion.stdout.strip().removeprefix('n').split('.', maxsplit=1), 0))
+	return versionMajor
+
 def FFmpegGitHub() -> None:
-	if os.getenv('GITHUB_ACTIONS') == 'true' and sys.platform == 'linux':
+	if os.getenv('GITHUB_ACTIONS') == 'true' and sys.platform == 'win32':
+		if getFFprobeVersionMajor() < 7:
+			pathFFmpegWindows: Path = Path(tempfile.mkdtemp(prefix='ffmpeg'))
+			pathFilename_zip: Path = pathFFmpegWindows / 'ffmpeg-release.zip'
+			urlWindows: str = 'https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-gpl-shared-8.1.zip'
+			with urllib.request.urlopen(urlWindows) as responseFFmpegReleaseArchive, pathFilename_zip.open('wb') as writeStreamBinary:
+				shutil.copyfileobj(responseFFmpegReleaseArchive, writeStreamBinary)
+			shutil.unpack_archive(pathFilename_zip, pathFFmpegWindows)
+			os.environ['PATH'] = f"{next(pathFFmpegWindows.glob('ffmpeg-*/bin'))}{os.pathsep}{os.environ['PATH']}"
+
+	elif os.getenv('GITHUB_ACTIONS') == 'true':
 
 		pathFFmpeg: Path = Path(tempfile.gettempdir(), 'ffmpeg')
 		pathFFmpeg.mkdir(parents=True, exist_ok=True)
@@ -26,28 +49,20 @@ def FFmpegGitHub() -> None:
 
 		with (pathFFmpeg / 'install.lock').open('w') as writeStream:
 			fcntl.flock(writeStream.fileno(), fcntl.LOCK_EX)
-			versionMajor: int = 0
-			with contextlib.suppress(FileNotFoundError):
-				processFFprobeVersion: subprocess.CompletedProcess[str] = subprocess.run(
-					['ffprobe', '-hide_banner', '-show_entries', 'program_version=version', '-of', 'csv=p=0']  # noqa: S607
-					, check=False
-					, stdout=subprocess.PIPE
-					, stderr=subprocess.DEVNULL
-					, text=True
-				)
-				versionMajor = int(getitem(processFFprobeVersion.stdout.strip().removeprefix('n').split('.', maxsplit=1), 0))
-
-			if versionMajor < 7:
-				pathFilename_xz: Path = pathFFmpeg / 'ffmpeg-release.tar.xz'
-				url: str = 'https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linux64-gpl-8.1.tar.xz'
-				with urllib.request.urlopen(url) as responseFFmpegReleaseArchive, pathFilename_xz.open('wb') as writeStreamBinary:
-					shutil.copyfileobj(responseFFmpegReleaseArchive, writeStreamBinary)
-				subprocess.run(['/usr/bin/tar', '-xf', str(pathFilename_xz), '-C', str(pathFFmpeg)], check=True)
-				pathFFmpegExecutables: Path = next(chain(pathFFmpeg.glob('ffmpeg-*/bin'), pathFFmpeg.glob('ffmpeg-*-static')))
-				shutil.copy2(pathFFmpegExecutables / 'ffmpeg', pathFFmpeg / 'ffmpeg')
-				shutil.copy2(pathFFmpegExecutables / 'ffprobe', pathFFmpeg / 'ffprobe')
-				(pathFFmpeg / 'ffmpeg').chmod(0o755)
-				(pathFFmpeg / 'ffprobe').chmod(0o755)
+			if getFFprobeVersionMajor() < 7:
+				if sys.platform == 'darwin':
+					subprocess.run(['brew', 'install', 'ffmpeg'], check=True)  # noqa: S607
+				else:
+					pathFilename_xz: Path = pathFFmpeg / 'ffmpeg-release.tar.xz'
+					url: str = 'https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linux64-gpl-8.1.tar.xz'
+					with urllib.request.urlopen(url) as responseFFmpegReleaseArchive, pathFilename_xz.open('wb') as writeStreamBinary:
+						shutil.copyfileobj(responseFFmpegReleaseArchive, writeStreamBinary)
+					subprocess.run(['/usr/bin/tar', '-xf', str(pathFilename_xz), '-C', str(pathFFmpeg)], check=True)
+					pathFFmpegExecutables: Path = next(chain(pathFFmpeg.glob('ffmpeg-*/bin'), pathFFmpeg.glob('ffmpeg-*-static')))
+					shutil.copy2(pathFFmpegExecutables / 'ffmpeg', pathFFmpeg / 'ffmpeg')
+					shutil.copy2(pathFFmpegExecutables / 'ffprobe', pathFFmpeg / 'ffprobe')
+					(pathFFmpeg / 'ffmpeg').chmod(0o755)
+					(pathFFmpeg / 'ffprobe').chmod(0o755)
 
 def verifyFFmpegColab() -> None:
 	"""Upgrade FFmpeg if needed."""
