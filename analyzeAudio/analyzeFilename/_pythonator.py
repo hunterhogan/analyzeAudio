@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from functools import partial
-from humpy_cytoolz import dissoc, keymap, merge, valmap
+from humpyToolz import dissociatePile, mapKey, mapValue, merge
 from operator import add
 from typing import Any, NamedTuple
 import json
@@ -132,8 +132,8 @@ def pythonizeFFprobe(FFprobeJSON_utf8: str) -> tuple[dict[str, Any], dict[str, s
 	if 'streams' in FFroot:
 		FFstream: dict[str, Any] = FFroot['streams'][streamIndex]
 		streamMetadata = merge(
-			valmap(str, dissoc(FFstream, 'disposition', 'tags'))
-			, keymap(partial(add, 'disposition.'), valmap(str, FFstream.get('disposition', {})))
-			, keymap(partial(add, 'tags.'), valmap(str, FFstream.get('tags', {})))
+			mapValue(str, dissociatePile(FFstream, 'disposition', 'tags'))
+			, mapKey(partial(add, 'disposition.'), mapValue(str, FFstream.get('disposition', {})))
+			, mapKey(partial(add, 'tags.'), mapValue(str, FFstream.get('tags', {})))
 		)
 	return FFroot, streamMetadata, Z0Z_dictionaries
