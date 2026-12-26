@@ -3,6 +3,13 @@
 
 Measure one or more aspects of one or more audio files.
 
+<!-- === DO_NOT_EDIT: path-sync badges === -->
+[![PyPI version](https://img.shields.io/pypi/v/analyzeAudio)](https://pypi.org/project/analyzeAudio/)
+[![Python requirement](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Fhunterhogan%2FanalyzeAudio%2Fmain%2Fpyproject.toml&logo=python)](https://github.com/hunterhogan/analyzeAudio/blob/main/pyproject.toml)
+[![PyPI development status](https://img.shields.io/pypi/status/analyzeAudio)](https://pypi.org/project/analyzeAudio/)
+[![PyPI typing classification](https://img.shields.io/pypi/types/analyzeAudio)](https://pypi.org/project/analyzeAudio/)
+<!-- === OK_EDIT: path-sync badges === -->
+
 ## Note well: FFmpeg & FFprobe binaries must be in PATH
 
 Some options to [download FFmpeg and FFprobe](https://ffmpeg.org/download.html) at ffmpeg.org.
