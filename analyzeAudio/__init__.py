@@ -21,7 +21,9 @@ from analyzeAudio._beDRY import KValue as KValue
 # isort: split
 from analyzeAudio.registry import (
 	audioAspects as audioAspects, audioContests as audioContests, getListAvailableAudioAspects as getListAvailableAudioAspects,
-	getListAvailableAudioContests as getListAvailableAudioContests, getListAvailableAudioMetadata as getListAvailableAudioMetadata)
+	getListAvailableAudioContests as getListAvailableAudioContests, getListAvailableAudioMetadata as getListAvailableAudioMetadata,
+	printAvailableAudioAspects as printAvailableAudioAspects, printAvailableAudioContests as printAvailableAudioContests,
+	printAvailableAudioMetadata as printAvailableAudioMetadata)
 
 # NOTE Importing the modules triggers the registration of functions.
 # isort: split
