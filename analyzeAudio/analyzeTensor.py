@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from analyzeAudio.registry import registrationAudioAspect
 from torch import tensor
-from torchmetrics.functional.audio.dnsmos import deep_noise_suppression_mean_opinion_score
+# ruff: ignore[import-private-name]
+from torchmetrics.functional.audio.dnsmos import _prepare_dnsmos, deep_noise_suppression_mean_opinion_score, DNSMOS_DIR
 from torchmetrics.functional.audio.nisqa import non_intrusive_speech_quality_assessment
 from torchmetrics.functional.audio.srmr import speech_reverberation_modulation_energy_ratio
 from typing import TYPE_CHECKING
@@ -17,7 +18,14 @@ if TYPE_CHECKING:
 
 # TODO Requires a lot of memory, and concurrency is causing crashes.
 def analyzeDNSMOS(tensorAudio: Tensor, sampleRate: int, *, personalized: bool = False, **keywordArguments: Any) -> Tensor:
-	return deep_noise_suppression_mean_opinion_score(tensorAudio, sampleRate, personalized=personalized, **keywordArguments)
+	# ruff: ignore[import-outside-top-level]
+	from onnxruntime.capi.onnxruntime_pybind11_state import InvalidProtobuf
+	try:
+		return deep_noise_suppression_mean_opinion_score(tensorAudio, sampleRate, personalized=personalized, **keywordArguments)
+	#=SIN= `except`: torchmetrics saves a failed download as a model file, and only loading the file shows that it is bad (Hunter).
+	except InvalidProtobuf:
+		_prepare_dnsmos(DNSMOS_DIR)
+		return deep_noise_suppression_mean_opinion_score(tensorAudio, sampleRate, personalized=personalized, **keywordArguments)
 
 # @registrationAudioAspect('DNSMOS mean')
 def analyzeDNSMOSMean(tensorAudio: Tensor, sampleRate: int) -> float:

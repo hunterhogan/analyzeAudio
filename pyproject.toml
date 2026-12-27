@@ -97,6 +97,9 @@ build-backend = "setuptools.build_meta"
 report = { exclude_lines = ["if TYPE_CHECKING:", "if __name__ == \"__main__\":"], ignore_errors = false }
 run = { branch = true, data_file = "tests/coverage/.coverage", omit = ["tests/*"], parallel = true, source = ["."] }
 
+[tool.deptry]
+per_rule_ignores = { DEP001 = ["onnxruntime"], DEP003 = ["onnxruntime"] }  # `torchmetrics[audio]` installs it, but not on Python 3.15.
+
 # === DO_NOT_EDIT: path-sync hunterhogan ===
 [tool.isort]
 add_imports = ["from __future__ import annotations"]
