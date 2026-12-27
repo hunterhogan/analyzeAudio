@@ -28,6 +28,7 @@ MRSTFT
 numel
 OJSP
 optype
+pystoi
 pythonator
 pythonize
 Rmean
