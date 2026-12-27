@@ -20,17 +20,15 @@ if TYPE_CHECKING:
 def test_getListAvailable(getListAvailable: CallableFunction[[], list[str]], expected: list[str]) -> None:
 	assertEqualTo(getListAvailable(), expected, getListAvailable.__name__)
 
-def test_printAvailableNamesWritesToStdout(capsys: pytest.CaptureFixture[str]) -> None:
+@pytest.mark.parametrize('printAvailable, expected', (
+	pytest.param(printAvailableAudioAspects, listNamesAspect, id='printAvailableAudioAspects'),
+	pytest.param(printAvailableAudioContests, listNamesContest, id='printAvailableAudioContests'),
+	pytest.param(printAvailableAudioMetadata, listNamesMetadata, id='printAvailableAudioMetadata'),
+))
+def test_printAvailableNamesWritesToStdout(printAvailable: CallableFunction[[], None], expected: list[str], capsys: pytest.CaptureFixture[str]) -> None:
 	"""Each console script target writes its names to stdout and returns None (exit status 0)."""
-	printed: list[tuple[CallableFunction[[], None], CallableFunction[[], list[str]]]] = [
-		(printAvailableAudioAspects, getListAvailableAudioAspects),
-		(printAvailableAudioContests, getListAvailableAudioContests),
-		(printAvailableAudioMetadata, getListAvailableAudioMetadata),
-	]
-	for printAvailable, getListAvailable in printed:
-		capsys.readouterr()
-		returnValue = printAvailable()
-		captured = capsys.readouterr()
-		assertEqualTo(returnValue, None, printAvailable.__name__)
-		assertEqualTo(captured.out, ''.join(f'{name}\n' for name in getListAvailable()), printAvailable.__name__)
-		assertEqualTo(captured.err, '', printAvailable.__name__)
+	returnValue = printAvailable()
+	captured = capsys.readouterr()
+	assertEqualTo(returnValue, None, printAvailable.__name__)
+	assertEqualTo(captured.out, ''.join(f'{name}\n' for name in expected), printAvailable.__name__)
+	assertEqualTo(captured.err, '', printAvailable.__name__)

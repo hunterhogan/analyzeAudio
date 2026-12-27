@@ -231,8 +231,8 @@ def getListAvailableAudioMetadata() -> list[str]:
 def printAvailableAudioAspects() -> None:
 	"""Write the registered audio aspect names to stdout, one name per line.
 
-	This function is the console script target for `whatAspects` and `whatMeasurements`. It
-	returns `None` so that the console script exits with status 0 after writing the names.
+	This function is the console script target for `whatAspects`. It returns `None` so that the
+	console script exits with status 0 after writing the names.
 
 	"""
 	for nameAspect in getListAvailableAudioAspects():
