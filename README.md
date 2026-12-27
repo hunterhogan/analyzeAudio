@@ -29,7 +29,7 @@ verifyFFmpegColab()
 `analyzeAudio` provides two user-facing kinds of audio analysis.
 
 - Audio aspects measure one audio file.
-- Audio contests compare two audio files, waveforms, tensors, or spectrograms.
+- Audio contests compare two waveforms, tensors, or spectrograms.
 
 The main user workflows are:
 
@@ -39,7 +39,6 @@ The main user workflows are:
 | The same selected measurements for many files            | `analyzeAudioListPathFilenames`                 |
 | A TSV, CSV, or other delimited output file               | `dataTabularTOpathFilenameDelimited`            |
 | One specific measurement or detailed frame data          | Import a direct analyzer function               |
-| One comparison score between two files                   | Import a filename contest function              |
 | One comparison score between two tensors or spectrograms | Import a tensor or spectrogram contest function |
 
 ### One-file measurements
@@ -258,32 +257,6 @@ chromagram = analyzeChromagramMean(spectrogramPower, sampleRate)
 
 ### Two-input comparisons
 
-Filename contests compare two audio files:
-
-| Function             | What it compares                                 |
-| -------------------- | ------------------------------------------------ |
-| `analyzePSNRmean`    | Mean peak signal-to-noise ratio.                 |
-| `analyzeSDRmean`     | Mean signal-to-distortion ratio.                 |
-| `analyzeSI_SDRmean`  | Mean scale-invariant signal-to-distortion ratio. |
-| `analyzeKPSNRmean`   | Bounded score from PSNR.                         |
-| `analyzeKSDRmean`    | Bounded score from SDR.                          |
-| `analyzeKSI_SDRmean` | Bounded score from SI-SDR.                       |
-
-```python
-from analyzeAudio.analyzeFilename import (
-    analyzePSNRmean,
-    analyzeSDRmean,
-    analyzeSI_SDRmean,
-)
-
-pathReference = "reference.wav"
-pathEstimate = "estimate.wav"
-
-psnr = analyzePSNRmean(pathReference, pathEstimate)
-sdr = analyzeSDRmean(pathReference, pathEstimate)
-si_sdr = analyzeSI_SDRmean(pathReference, pathEstimate)
-```
-
 Tensor waveform contests usually compare two PyTorch waveform tensors:
 
 | Function                          | What it compares                                                                        |
@@ -412,16 +385,11 @@ that transformations are consistent and their APIs are uniform.
 ## Wishlist
 
 - [ ] Overhaul the semiotic system.
-- [ ] Install FFmpeg in GitHub Actions for testing.
 - [ ] Assist with installing FFmpeg in arbitrary environments.
 - [ ] De-duplicate the test infrastructure in this package and `hunterHearsPy`. A Pytest plugin? A new package? Add to `hunterHearsPy`? Add to `hunterMakesPy`?
 
 ### The near-term plan
 
-- [ ] Replace `ContestWaveform` with `ContestWaveforms`, etc.
-  - [ ] Change fixtures: they must NOT duplicate the logic of the existing fixtures such as `waveformAndData`.
-  - [ ] Change tests to new namespace.
-- [ ] Replace calls to conftest Assert functions with the abstracted conftestAnnex.assert_approx function.
 - [ ] Replace dataSamples with files from dataAudioTests dataset.
 - [ ] Recompute expected values for anything downstream of stft due to change from librosa to hunterHearsPy.
 - [ ] Lexemes: "contest" -> "compare"

@@ -6,33 +6,33 @@ abstract: analyzeAudio is a Python package for measuring aspects of audio files.
   analysis and supports both single file and batch processing with concurrent 
   execution.
 authors:
-- given-names: Hunter
-  family-names: Hogan
-  email: HunterHogan@pm.me
+  - given-names: Hunter
+    family-names: Hogan
+    email: HunterHogan@pm.me
 cff-version: 1.2.0
 commit: 0e2534ed82f2c1dddbd06457d46d97d876539010
 date-released: '2026-12-05'
 identifiers:
-- type: url
-  value: https://github.com/hunterhogan/analyzeAudio/releases/tag/0.8.2
-  description: The URL for analyzeAudio 0.8.2.
+  - type: url
+    value: https://github.com/hunterhogan/analyzeAudio/releases/tag/0.8.2
+    description: The URL for analyzeAudio 0.8.2.
 keywords:
-- FFmpeg
-- FFprobe
-- LUFS
-- RMS
-- SRMR
-- analysis
-- audio
-- audio-analysis
-- loudness
-- measurement
-- metrics
-- signal-processing
-- spectral
-- spectrum
-- torch
-- waveform
+  - FFmpeg
+  - FFprobe
+  - LUFS
+  - RMS
+  - SRMR
+  - analysis
+  - audio
+  - audio-analysis
+  - loudness
+  - measurement
+  - metrics
+  - signal-processing
+  - spectral
+  - spectrum
+  - torch
+  - waveform
 license: CC-BY-NC-4.0
 message: Cite this software with the metadata in this file.
 repository: https://github.com/hunterhogan/analyzeAudio.git
