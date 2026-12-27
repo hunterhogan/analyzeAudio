@@ -87,38 +87,42 @@ Signal level, dynamics, and samples:
 
 Spectral measurements:
 
-| Name                          | What it measures                                     |
-| ----------------------------- | ---------------------------------------------------- |
-| `Power spectral density mean` | Mean power spectral density.                         |
-| `Spectral centroid mean`      | Mean spectral center of mass from filename analysis. |
-| `Spectral crest mean`         | Mean spectral crest.                                 |
-| `Spectral decrease mean`      | Mean spectral decrease.                              |
-| `Spectral entropy mean`       | Mean spectral entropy.                               |
-| `Spectral flatness mean`      | Mean spectral flatness from filename analysis.       |
-| `Spectral flux mean`          | Mean spectral flux.                                  |
-| `Spectral kurtosis mean`      | Mean spectral kurtosis.                              |
-| `Spectral rolloff mean`       | Mean spectral rolloff.                               |
-| `Spectral skewness mean`      | Mean spectral skewness.                              |
-| `Spectral slope mean`         | Mean spectral slope.                                 |
-| `Spectral spread mean`        | Mean spectral spread.                                |
-| `Spectral variance mean`      | Mean spectral variance.                              |
-| `Spectral Bandwidth mean`     | Mean librosa spectral bandwidth.                     |
-| `Spectral Centroid mean`      | Mean librosa spectral centroid.                      |
-| `Spectral Contrast mean`      | Mean librosa spectral contrast.                      |
-| `Spectral Flatness mean`      | Mean librosa spectral flatness ratio.                |
-| `Spectral Flatness dB mean`   | Mean librosa spectral flatness in decibels.          |
-| `Chromagram mean`             | Mean chroma energy across pitch classes.             |
+| Name                          | What it measures                                      |
+| ----------------------------- | ----------------------------------------------------- |
+| `Power spectral density mean` | Mean power spectral density.                          |
+| `RMS Spectrogram mean`        | Mean framewise RMS spectrogram magnitude.             |
+| `RMS Spectrogram dB mean`     | Mean framewise RMS spectrogram magnitude in decibels. |
+| `Spectral centroid mean`      | Mean spectral center of mass from filename analysis.  |
+| `Spectral crest mean`         | Mean spectral crest.                                  |
+| `Spectral decrease mean`      | Mean spectral decrease.                               |
+| `Spectral entropy mean`       | Mean spectral entropy.                                |
+| `Spectral flatness mean`      | Mean spectral flatness from filename analysis.        |
+| `Spectral flux mean`          | Mean spectral flux.                                   |
+| `Spectral kurtosis mean`      | Mean spectral kurtosis.                               |
+| `Spectral rolloff mean`       | Mean spectral rolloff.                                |
+| `Spectral skewness mean`      | Mean spectral skewness.                               |
+| `Spectral slope mean`         | Mean spectral slope.                                  |
+| `Spectral spread mean`        | Mean spectral spread.                                 |
+| `Spectral variance mean`      | Mean spectral variance.                               |
+| `Spectral Bandwidth mean`     | Mean librosa spectral bandwidth.                      |
+| `Spectral Centroid mean`      | Mean librosa spectral centroid.                       |
+| `Spectral Contrast mean`      | Mean librosa spectral contrast.                       |
+| `Spectral Flatness mean`      | Mean librosa spectral flatness ratio.                 |
+| `Spectral Flatness dB mean`   | Mean librosa spectral flatness in decibels.           |
+| `Chromagram mean`             | Mean chroma energy across pitch classes.              |
 
 Waveform, rhythm, and speech measurements:
 
-| Name                      | What it measures                                      |
-| ------------------------- | ----------------------------------------------------- |
-| `RMS Waveform mean`       | Mean waveform RMS amplitude.                          |
-| `RMS Waveform dB mean`    | Mean waveform RMS level in decibels.                  |
-| `Tempogram mean`          | Mean tempogram value.                                 |
-| `Tempo mean`              | Mean estimated tempo.                                 |
-| `Zero Crossing Rate mean` | Mean waveform zero-crossing rate.                     |
-| `SRMR mean`               | Mean speech-to-reverberation modulation energy ratio. |
+| Name                      | What it measures                                           |
+| ------------------------- | ---------------------------------------------------------- |
+| `RMS Waveform mean`       | Mean waveform RMS amplitude.                               |
+| `RMS Waveform dB mean`    | Mean waveform RMS level in decibels.                       |
+| `Tempogram mean`          | Mean tempogram value.                                      |
+| `Tempo mean`              | Mean estimated tempo.                                      |
+| `Zero Crossing Rate mean` | Mean waveform zero-crossing rate.                          |
+| `Zero Crossings total`    | Waveform zero crossings summed per channel, then averaged. |
+| `NISQA mean`              | Mean non-intrusive speech quality score.                   |
+| `SRMR mean`               | Mean speech-to-reverberation modulation energy ratio.      |
 
 Some names intentionally differ only by capitalization or wording. For example,
 `Spectral flatness mean` and `Spectral Flatness mean` are different
@@ -257,27 +261,36 @@ chromagram = analyzeChromagramMean(spectrogramPower, sampleRate)
 
 ### Two-input comparisons
 
-Tensor waveform contests usually compare two PyTorch waveform tensors:
+Tensor waveform contests in `analyzeAudio.contestsTensor` usually compare two
+PyTorch waveform tensors. The contest registry names are case-sensitive.
 
-| Function                          | What it compares                                                                        |
-| --------------------------------- | --------------------------------------------------------------------------------------- |
-| `analyzeL1SNRMean`                | Mean L1 signal-to-noise ratio.                                                          |
-| `analyzeL1SNRDBMean`              | Mean L1 signal-to-noise ratio in decibels.                                              |
-| `analyzeMultiL1SNRDBMean`         | Multi-source L1 SNR in decibels.                                                        |
-| `analyzeSTFTL1SNRDBMean`          | STFT-domain L1 SNR in decibels.                                                         |
-| `analyzeLogWMSEMean`              | Mean log weighted MSE audio-quality score for reference, estimate, and mixture tensors. |
-| `analyzeDCLoss`                   | DC loss.                                                                                |
-| `analyzeESRLoss`                  | Error-to-signal ratio loss.                                                             |
-| `analyzeLogCoshLoss`              | Log-cosh loss.                                                                          |
-| `analyzeSNRLoss`                  | Signal-to-noise ratio loss.                                                             |
-| `analyzeSISDRLoss`                | Scale-invariant SDR loss.                                                               |
-| `analyzeSDSDRLoss`                | Scale-dependent SDR loss.                                                               |
-| `analyzeSTFTLoss`                 | STFT loss.                                                                              |
-| `analyzeMelSTFTLoss`              | Mel-STFT loss.                                                                          |
-| `analyzeChromaSTFTLoss`           | Chroma-STFT loss.                                                                       |
-| `analyzeMultiResolutionSTFTLoss`  | Multi-resolution STFT loss.                                                             |
-| `analyzeRandomResolutionSTFTLoss` | Random-resolution STFT loss.                                                            |
-| `analyzeSumAndDifferenceSTFTLoss` | Sum-and-difference STFT loss.                                                           |
+| Registered name                        | Function                                           | What it measures                                       |
+| -------------------------------------- | -------------------------------------------------- | ------------------------------------------------------ |
+| `PESQ mean`                            | `analyzePerceptualEvaluationSpeechQualityMean`     | Mean perceptual evaluation of speech quality.          |
+| `STOI mean`                            | `analyzeShortTimeObjectiveIntelligibilityMean`     | Mean short-time objective intelligibility.             |
+| `SNR mean`                             | `analyzeSignalNoiseRatioMean`                      | Mean signal-to-noise ratio.                            |
+| `SI-SNR mean`                          | `analyzeScaleInvariantSignalNoiseRatioMean`        | Mean scale-invariant signal-to-noise ratio.            |
+| `SI-SDR mean`                          | `analyzeScaleInvariantSignalDistortionRatioMean`   | Mean scale-invariant signal-to-distortion ratio.       |
+| `SDR mean`                             | `analyzeSignalDistortionRatioMean`                 | Mean signal-to-distortion ratio.                       |
+| `SA-SDR mean`                          | `analyzeSourceAggregatedSignalDistortionRatioMean` | Mean source-aggregated signal-to-distortion ratio.     |
+| `PIT SI-SDR mean`                      | `analyzePermutationInvariantTrainingMean`          | Mean SI-SDR of the best source permutation by default. |
+| `analyzeL1SNR mean`                    | `analyzeL1SNRMean`                                 | Mean L1 signal-to-noise ratio.                         |
+| `analyzeL1SNRDB mean`                  | `analyzeL1SNRDBMean`                               | Mean L1 signal-to-noise ratio in decibels.             |
+| `analyzeMultiL1SNRDB mean`             | `analyzeMultiL1SNRDBMean`                          | Mean multi-source L1 SNR in decibels.                  |
+| `analyzeSTFTL1SNRDB mean`              | `analyzeSTFTL1SNRDBMean`                           | Mean STFT-domain L1 SNR in decibels.                   |
+| `analyzeLogWMSE mean`                  | `analyzeLogWMSEMean`                               | Mean log-weighted mean squared error.                  |
+| `analyzeDCLoss mean`                   | `analyzeDCLossMean`                                | Mean DC loss.                                          |
+| `analyzeESRLoss mean`                  | `analyzeESRLossMean`                               | Mean error-to-signal ratio loss.                       |
+| `analyzeLogCoshLoss mean`              | `analyzeLogCoshLossMean`                           | Mean log-cosh loss.                                    |
+| `analyzeSNRLoss mean`                  | `analyzeSNRLossMean`                               | Mean signal-to-noise ratio loss.                       |
+| `analyzeSISDRLoss mean`                | `analyzeSISDRLossMean`                             | Mean scale-invariant SDR loss.                         |
+| `analyzeSDSDRLoss mean`                | `analyzeSDSDRLossMean`                             | Mean scale-dependent SDR loss.                         |
+| `analyzeSTFTLoss mean`                 | `analyzeSTFTLossMean`                              | Mean STFT loss.                                        |
+| `analyzeMelSTFTLoss mean`              | `analyzeMelSTFTLossMean`                           | Mean mel-STFT loss.                                    |
+| `analyzeChromaSTFTLoss mean`           | `analyzeChromaSTFTLossMean`                        | Mean chroma-STFT loss.                                 |
+| `analyzeMultiResolutionSTFTLoss mean`  | `analyzeMultiResolutionSTFTLossMean`               | Mean multi-resolution STFT loss.                       |
+| `analyzeRandomResolutionSTFTLoss mean` | `analyzeRandomResolutionSTFTLossMean`              | Mean random-resolution STFT loss.                      |
+| `analyzeSumAndDifferenceSTFTLoss mean` | `analyzeSumAndDifferenceSTFTLossMean`              | Mean sum-and-difference STFT loss.                     |
 
 ```python
 from analyzeAudio.contestsTensor import (
@@ -302,13 +315,17 @@ logwmse = analyzeLogWMSEMean(
 )
 ```
 
-Tensor spectrogram contests compare two PyTorch magnitude spectrogram tensors:
+Tensor spectrogram contests in `analyzeAudio.contestsTensorSpectrogram`
+compare two PyTorch spectrogram tensors. The C-SI-SNR functions use complex
+spectrograms. The other functions in this table use magnitude spectrograms.
 
-| Function                         | What it compares           |
-| -------------------------------- | -------------------------- |
-| `analyzeSpectralConvergenceLoss` | Spectral convergence loss. |
-| `analyzeSTFTMagnitudeLoss`       | STFT magnitude loss.       |
-| `analyzeL1FrequencyLoss`         | L1 frequency score.        |
+| Registered name                | Function                                               | What it measures                                    |
+| ------------------------------ | ------------------------------------------------------ | --------------------------------------------------- |
+| `C-SI-SNR mean`                | `analyzeComplexScaleInvariantSignalNoiseRatioMean`     | Mean complex scale-invariant signal-to-noise ratio. |
+| `C-SI-SNR loss mean`           | `analyzeComplexScaleInvariantSignalNoiseRatioLossMean` | Mean negative C-SI-SNR.                             |
+| `SpectralConvergenceLoss mean` | `analyzeSpectralConvergenceLossMean`                   | Mean spectral convergence loss.                     |
+| `STFTMagnitudeLoss mean`       | `analyzeSTFTMagnitudeLossMean`                         | Mean STFT magnitude loss.                           |
+| `L1FrequencyLoss`              | `analyzeL1FrequencyLoss`                               | L1 frequency score.                                 |
 
 ```python
 from analyzeAudio.contestsTensorSpectrogram import (
@@ -327,6 +344,14 @@ stftMagnitude = analyzeSTFTMagnitudeLoss(
 ```
 
 NumPy spectrogram helpers compare two magnitude spectrograms:
+
+| Registered name                | Function                    | What it measures                                         |
+| ------------------------------ | --------------------------- | -------------------------------------------------------- |
+| `Bleedless Mel-scaled dB mean` | `analyzeBleedlessMelDBMean` | Score based on the mean added mel-scaled dB magnitude.   |
+| `Fullness Mel-scaled dB mean`  | `analyzeFullnessMelDBMean`  | Score based on the mean missing mel-scaled dB magnitude. |
+
+The same module, `analyzeAudio.contestsSpectrogram`, provides helpers that
+return both results in one call.
 
 | Function                    | What it returns                                    |
 | --------------------------- | -------------------------------------------------- |
