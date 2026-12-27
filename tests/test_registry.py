@@ -1,7 +1,9 @@
 """Expected values are the accepted recordings in `tests.dataSamples.namesRegistered`."""
 from __future__ import annotations
 
-from analyzeAudio import getListAvailableAudioAspects, getListAvailableAudioContests, getListAvailableAudioMetadata
+from analyzeAudio import (
+	getListAvailableAudioAspects, getListAvailableAudioContests, getListAvailableAudioMetadata, printAvailableAudioAspects,
+	printAvailableAudioContests, printAvailableAudioMetadata)
 from tests import assertEqualTo
 from tests.dataSamples.namesRegistered import listNamesAspect, listNamesContest, listNamesMetadata
 from typing import TYPE_CHECKING
@@ -17,3 +19,18 @@ if TYPE_CHECKING:
 ))
 def test_getListAvailable(getListAvailable: CallableFunction[[], list[str]], expected: list[str]) -> None:
 	assertEqualTo(getListAvailable(), expected, getListAvailable.__name__)
+
+def test_printAvailableNamesWritesToStdout(capsys: pytest.CaptureFixture[str]) -> None:
+	"""Each console script target writes its names to stdout and returns None (exit status 0)."""
+	printed: list[tuple[CallableFunction[[], None], CallableFunction[[], list[str]]]] = [
+		(printAvailableAudioAspects, getListAvailableAudioAspects),
+		(printAvailableAudioContests, getListAvailableAudioContests),
+		(printAvailableAudioMetadata, getListAvailableAudioMetadata),
+	]
+	for printAvailable, getListAvailable in printed:
+		capsys.readouterr()
+		returnValue = printAvailable()
+		captured = capsys.readouterr()
+		assertEqualTo(returnValue, None, printAvailable.__name__)
+		assertEqualTo(captured.out, ''.join(f'{name}\n' for name in getListAvailable()), printAvailable.__name__)
+		assertEqualTo(captured.err, '', printAvailable.__name__)

@@ -80,10 +80,10 @@ Issues = "https://github.com/hunterhogan/analyzeAudio/issues"
 Repository = "https://github.com/hunterhogan/analyzeAudio.git"
 
 [project.scripts]
-whatAspects = "analyzeAudio:getListAvailableAudioAspects"
-whatContests = "analyzeAudio:getListAvailableAudioContests"
-whatMeasurements = "analyzeAudio:getListAvailableAudioAspects"  # backwards compatibility for all zero of my users.
-whatMetadata = "analyzeAudio:getListAvailableAudioMetadata"
+whatAspects = "analyzeAudio:printAvailableAudioAspects"
+whatContests = "analyzeAudio:printAvailableAudioContests"
+whatMeasurements = "analyzeAudio:printAvailableAudioAspects"  # backwards compatibility for all zero of my users.
+whatMetadata = "analyzeAudio:printAvailableAudioMetadata"
 
 [dependency-groups]
 development = ["pytest-cov>=4.1.0", "scipy-stubs>=1.14.1.4", "types-tqdm>=4.66.0.2", { include-group = "testing" }]

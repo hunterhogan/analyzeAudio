@@ -227,3 +227,33 @@ def getListAvailableAudioMetadata() -> list[str]:
 
 	"""
 	return sorted(audioMetadata.keys())
+
+def printAvailableAudioAspects() -> None:
+	"""Write the registered audio aspect names to stdout, one name per line.
+
+	This function is the console script target for `whatAspects` and `whatMeasurements`. It
+	returns `None` so that the console script exits with status 0 after writing the names.
+
+	"""
+	for nameAspect in getListAvailableAudioAspects():
+		print(nameAspect)
+
+def printAvailableAudioContests() -> None:
+	"""Write the registered audio contest names to stdout, one name per line.
+
+	This function is the console script target for `whatContests`. It returns `None` so that the
+	console script exits with status 0 after writing the names.
+
+	"""
+	for nameContest in getListAvailableAudioContests():
+		print(nameContest)
+
+def printAvailableAudioMetadata() -> None:
+	"""Write the registered audio metadata names to stdout, one name per line.
+
+	This function is the console script target for `whatMetadata`. It returns `None` so that the
+	console script exits with status 0 after writing the names.
+
+	"""
+	for nameMetadata in getListAvailableAudioMetadata():
+		print(nameMetadata)
