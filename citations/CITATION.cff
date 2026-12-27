@@ -35,8 +35,9 @@ keywords:
 license: CC-BY-NC-4.0
 message: Cite this software with the metadata in this file.
 repository: https://github.com/hunterhogan/analyzeAudio.git
-repository-artifact: https://pypi.org/project/analyzeaudio/0.8.2/
+repository-artifact: https://pypi.org/project/analyzeaudio/0.8.3/
 repository-code: https://github.com/hunterhogan/analyzeAudio/releases/tag/0.8.3
 title: analyzeAudio
 url: https://github.com/hunterhogan/analyzeAudio
 version: 0.8.3
+commit: 395d16e7c4e92f709ef80e4b64f722914656a81b
