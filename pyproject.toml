@@ -297,7 +297,7 @@ packages = { find = { include = ["analyzeAudio", "analyzeAudio.*"], namespaces =
 
 # To fill `typings/` with these stubs, run this in this folder: uv run https://raw.githubusercontent.com/hunterhogan/stubFileNotFound/main/stubFileNotFound/installStubs.py
 [tool.stubFileNotFound]
-stubs = ["auraloss", "soundfile"]
+stubs = ["auraloss"]
 
 # === DO_NOT_EDIT: path-sync hunterhogan ===
 [tool.tombi.format.rules]
